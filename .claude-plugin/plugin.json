@@ -1,0 +1,35 @@
+{
+  "name": "brand-designer-agent",
+  "description": "Turns a design brief into finished brand assets: article covers, YouTube thumbnails, Open Graph and link preview images, social banners, carousel slides, favicons, app icons, logo packs, print flyers and simple figures for docs. Draws inside an existing brand, sizes every file to the platform, checks size and WCAG contrast with a script, builds a contact sheet for a series, exports a carousel as one PDF plus numbered single images with a slide-to-post map and hands back finished files with alt text. Use when you need a cover, thumbnail, banner, carousel, favicon, print flyer or a dark version of an image made or resized.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Bhawesh Tibrewal"
+  },
+  "homepage": "https://github.com/bhaweshtibrewal/brand-designer-agent",
+  "repository": "https://github.com/bhaweshtibrewal/brand-designer-agent",
+  "license": "Apache-2.0",
+  "keywords": [
+    "design",
+    "agent skill",
+    "xtarvrse",
+    "brand design",
+    "graphic design",
+    "social media graphics",
+    "banner",
+    "og image",
+    "link preview",
+    "brand kit",
+    "design brief",
+    "marketing design",
+    "image sizes",
+    "ai agent",
+    "ai agents",
+    "agent skills",
+    "claude code",
+    "claude code skill",
+    "claude code plugin",
+    "claude skills",
+    "agents md",
+    "open source"
+  ]
+}
