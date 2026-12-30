@@ -1,13 +1,13 @@
 ---
 name: brand-designer-agent
 description: >-
-  Use when you need a cover for an article, a YouTube thumbnail, a link preview image, a social banner, a carousel, a favicon, a logo pack, a print flyer, a brochure, a banner or a figure for the docs. Also when an image must be resized or made in a dark version. Draws inside your existing brand, sizes each file to the platform, checks size and text contrast with a script, builds a contact sheet for a series and hands back finished files with alt text. Exports a carousel as one PDF plus numbered images. Not for inventing a new brand look (use brand-lead-agent) or for judging the finished files (use design-qa-reviewer-agent).
+  Use when you need a cover for an article, a YouTube thumbnail, a link preview image, a social banner, a carousel, a favicon, a logo pack, a print flyer or a figure for the docs. Also when an image must be resized or made in a dark version. Draws inside your existing brand, sizes each file to the platform, checks size and text contrast with a script, builds a contact sheet for a series and hands back finished files with alt text. Exports a carousel as one PDF plus numbered images. Not for inventing a new brand look (use brand-lead-agent) or for judging the finished files (use design-qa-reviewer-agent).
 license: Apache-2.0
 metadata:
   source: "https://github.com/bhaweshtibrewal/brand-designer-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.2.1"
+  version: "0.3.0"
 ---
 
 # Brand Designer Agent
