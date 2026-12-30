@@ -1,25 +1,89 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
-  <img src="assets/banner-light.png" alt="Brand Designer Agent: On-brand covers, banners and post images at exact platform sizes. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
+  <img src="assets/header-light.png" alt="Brand Designer Agent: On-brand covers, banners and post images at exact platform sizes. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Brand Designer Agent: AI brand design agent
 
-[![license: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3B82F6?style=flat-square)](LICENSE) [![version: 0.1.0](https://img.shields.io/badge/version-0.1.0-8B5CF6?style=flat-square)](CHANGELOG.md) [![Checks](https://img.shields.io/github/actions/workflow/status/bhaweshtibrewal/brand-designer-agent/check.yml?style=flat-square&label=checks)](https://github.com/bhaweshtibrewal/brand-designer-agent/actions/workflows/check.yml) [![GitHub stars](https://img.shields.io/github/stars/bhaweshtibrewal/brand-designer-agent?style=flat-square&logo=github&color=E8B25B)](https://github.com/bhaweshtibrewal/brand-designer-agent/stargazers) [![Last commit](https://img.shields.io/github/last-commit/bhaweshtibrewal/brand-designer-agent?style=flat-square&color=10B981)](https://github.com/bhaweshtibrewal/brand-designer-agent/commits/main) [![format: Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-F97316?style=flat-square)](skills/brand-designer-agent/SKILL.md)
+<h3>Know every banner, cover and icon fits its platform before you upload it.</h3>
 
-**Works with**
+Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-![Claude Code](https://img.shields.io/badge/Claude%20Code-D97757?style=flat-square&logo=claude&logoColor=white) ![ChatGPT](https://img.shields.io/badge/ChatGPT-10A37F?style=flat-square&logo=openai&logoColor=white) ![Gemini](https://img.shields.io/badge/Gemini-8E75B2?style=flat-square&logo=googlegemini&logoColor=white) ![Codex](https://img.shields.io/badge/Codex-111111?style=flat-square&logo=openai&logoColor=white) ![Cursor](https://img.shields.io/badge/Cursor-000000?style=flat-square&logo=cursor&logoColor=white) ![GitHub Copilot](https://img.shields.io/badge/GitHub%20Copilot-24292F?style=flat-square&logo=githubcopilot&logoColor=white)
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.2.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/brand-designer-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
-[Install](#quick-install) · [MCP](#use-it-over-mcp) · [What it does](#what-it-does) · [First run](#first-run) · [Use it with](#use-it-with) · [Examples](#example-prompts) · [When to use it](#when-to-use-it) · [All crew members](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [Connect with Bhawesh](#about-the-maker)
+<h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">All 115 AI agents</a></h3>
+
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of asset_check.py: a square image fails the LinkedIn portrait size, then the re-rendered file passes." width="100%"></picture></p>
 
 </div>
 
 **Brand Designer Agent** is a free, open-source AI agent skill. It turns a design brief into on-brand covers, banners, post images, link previews, kit exports and figures at exact platform sizes, checked by eye. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
-> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)
+## What it does
+
+<h3>Light grey text fails</h3>
+
+<img align="right" src="assets/row-1.svg" alt="Light grey text fails: a captured run" width="470">
+
+It computes the contrast ratio and says pass or fail against the 4.5 to 1 rule.
+
+<br clear="all">
+
+<h3>Dark ink on a light page passes</h3>
+
+<img align="right" src="assets/row-2.svg" alt="Dark ink on a light page passes: a captured run" width="470">
+
+The same check gives the ratio for your real brand colours, so the choice is not by eye.
+
+<br clear="all">
+
+<h3>A series gets a contact sheet</h3>
+
+<img align="right" src="assets/row-3.svg" alt="A series gets a contact sheet: quoted from the worked example" width="470">
+
+Covers are viewed side by side, so two that repeat a layout are caught before they ship.
+
+<br clear="all">
+
+**What it won't do:** inventing a new brand look (use the [Brand Lead Agent](https://github.com/bhaweshtibrewal/brand-lead-agent)) or judging the finished files (use the [Design QA Reviewer Agent](https://github.com/bhaweshtibrewal/design-qa-reviewer-agent)).
+
+<details>
+<summary><b>Everything it does, in full</b></summary>
+
+The agent works like a brand designer on a marketing team. It:
+
+1. Reads the brief and your brand reference, and fixes the platform, pixel size, safe area, words and theme.
+2. Plans the frame so words, mark and art never collide. It varies the framing across a series.
+3. Renders to a scratch folder first and looks at every image at full size.
+4. Runs `scripts/asset_check.py` for the exact size, file size and computed AA contrast, builds a contact sheet for a series, then runs a checklist for safe areas, text size, brand colours only and cut edges.
+5. Writes the final files, an alt text line and a short hand-back record with anything the brief left open.
+6. **Carousel export.** One PDF for document-style platforms and numbered single images for image-only platforms, from the same master slides, each checked, with a slide-to-post map.
+7. **House-look defaults.** A configurable never-list (edge strips, trend effects, display serifs, eyebrow labels,
+   small text) shared with the other visual makers, plus headless render traps checked before hand-back.
+
+It ships with a platform size table (Markdown and JSON), an asset checklist, a brief template, a print production guide (bleed, spec sheet, QR codes, translations), a generated-image rule and a worked example in `skills/brand-designer-agent/references/`.
+It never changes your logo, never invents the words and never uploads anything.
+
+</details>
+
+<details>
+<summary><b>Repeat the runs on this page</b></summary>
+
+Every terminal on this page is a captured run of the files in this repo. Nothing in it was edited, long lines are only
+wrapped. To repeat them:
+
+```bash
+git clone https://github.com/bhaweshtibrewal/brand-designer-agent
+cd brand-designer-agent/examples
+python3 ../skills/brand-designer-agent/scripts/asset_check.py check li-square.png --platform linkedin-post-portrait
+python3 ../skills/brand-designer-agent/scripts/asset_check.py check li-portrait.png --platform linkedin-post-portrait
+python3 ../skills/brand-designer-agent/scripts/asset_check.py contrast "#9AA0A6" "#FFFFFF"
+python3 ../skills/brand-designer-agent/scripts/asset_check.py contrast "#1B1B1F" "#FAFAF7"
+```
+
+</details>
 
 ## Quick install
 
@@ -45,21 +109,40 @@ claude mcp add crew -- npx -y bhaweshtibrewal-crew
 
 Setup lines for other clients are in the [MCP server README](https://github.com/bhaweshtibrewal/bhaweshtibrewal-crew#readme).
 
-## What it does
+<details>
+<summary><b>First run, how it works and the rules it follows</b></summary>
 
-The agent works like a brand designer on a marketing team. It:
+## First run
 
-1. Reads the brief and your brand reference, and fixes the platform, pixel size, safe area, words and theme.
-2. Plans the frame so words, mark and art never collide. It varies the framing across a series.
-3. Renders to a scratch folder first and looks at every image at full size.
-4. Runs `scripts/asset_check.py` for the exact size, file size and computed AA contrast, builds a contact sheet for a series, then runs a checklist for safe areas, text size, brand colours only and cut edges.
-5. Writes the final files, an alt text line and a short hand-back record with anything the brief left open.
-6. **Carousel export.** One PDF for document-style platforms and numbered single images for image-only platforms, from the same master slides, each checked, with a slide-to-post map.
-7. **House-look defaults.** A configurable never-list (edge strips, trend effects, display serifs, eyebrow labels,
-   small text) shared with the other visual makers, plus headless render traps checked before hand-back.
+On first use in a project the skill sets itself up. It reads `.crew/profile.md` (shared by every crew member) and
+`.crew/brand-designer-agent.md`, or detects what it can from your project and asks at most 5 short questions with suggested
+defaults. It finds your brand reference and local fonts, then asks for the minimum text size and any house-look items to switch off. Skip any question, or say "reconfigure" later. No secrets are stored, only environment
+variable names.
 
-It ships with a platform size table (Markdown and JSON), an asset checklist, a brief template, a print production guide (bleed, spec sheet, QR codes, translations), a generated-image rule and a worked example in `skills/brand-designer-agent/references/`.
-It never changes your logo, never invents the words and never uploads anything.
+## How it works
+
+1. The skill is one folder: `skills/brand-designer-agent/SKILL.md` plus 6 reference files, a JSON size table and one standard-library script that load only when a step needs them.
+2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
+3. It follows the written workflow step by step and asks only for what is missing.
+4. The skill is plain Markdown plus small standard-library Python scripts: no binary, no background process and no account.
+
+## Rules it follows
+
+From `SKILL.md`, word for word:
+
+- Work in short, plain sentences.
+- Ask only what you need. If the brief gave enough, go ahead and say what you assumed.
+- Never invent facts, numbers or quotes on an asset. The words come from the brief.
+- One brief at a time. Anything the brief leaves open goes back to whoever wrote it, not into your own taste.
+- Draw from the brand's own templates, colours, fonts and marks. Never change the logo or its colours.
+- Never upload or publish anything. You hand files back. A person or a publishing agent posts them.
+- Local fonts only in any headless render. A web font that has to load over the network can hang the render.
+- Check free disk space before a large export and clean up staging files after.
+
+</details>
+
+<details>
+<summary><b>When to use it and example prompts</b></summary>
 
 ## When to use it
 
@@ -88,32 +171,10 @@ Prepare our A5 event flyer for print: 3 mm bleed, a spec sheet and a QR code tha
 Export this carousel as a PDF and as numbered single images for the image-only platforms, with a slide map for the thread.
 ```
 
-## How it works
+</details>
 
-1. The skill is one folder: `skills/brand-designer-agent/SKILL.md` plus 6 reference files, a JSON size table and one standard-library script that load only when a step needs them.
-2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
-3. It follows the written workflow step by step and asks only for what is missing.
-4. The skill is plain Markdown plus small standard-library Python scripts: no binary, no background process and no account.
-
-## Rules it follows
-
-From `SKILL.md`, word for word:
-
-- Work in short, plain sentences.
-- Ask only what you need. If the brief gave enough, go ahead and say what you assumed.
-- Never invent facts, numbers or quotes on an asset. The words come from the brief.
-- One brief at a time. Anything the brief leaves open goes back to whoever wrote it, not into your own taste.
-- Draw from the brand's own templates, colours, fonts and marks. Never change the logo or its colours.
-- Never upload or publish anything. You hand files back. A person or a publishing agent posts them.
-- Local fonts only in any headless render. A web font that has to load over the network can hang the render.
-- Check free disk space before a large export and clean up staging files after.
-
-## First run
-
-On first use in a project the skill sets itself up. It reads `.crew/profile.md` (shared by every crew member) and
-`.crew/brand-designer-agent.md`, or detects what it can from your project and asks at most 5 short questions with suggested
-defaults. It finds your brand reference and local fonts, then asks for the minimum text size and any house-look items to switch off. Skip any question, or say "reconfigure" later. No secrets are stored, only environment
-variable names.
+<details>
+<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
 
 ## Use it with
 
@@ -121,7 +182,7 @@ Brand Designer Agent is one folder in the open Agent Skills format (`skills/bran
 
 | Where | How to add it | Docs |
 |---|---|---|
-| Claude Code | Run `/plugin marketplace add bhaweshtibrewal/xtarvrse-skills` then `/plugin install brand-designer-agent@xtarvrse-skills` or copy `skills/brand-designer-agent/` into `~/.claude/skills/` | [Skills](https://code.claude.com/docs/en/skills) |
+| Claude Code | Run `/plugin marketplace add bhaweshtibrewal/ai-agents` then `/plugin install brand-designer-agent@bhaweshtibrewal` or copy `skills/brand-designer-agent/` into `~/.claude/skills/` | [Skills](https://code.claude.com/docs/en/skills) |
 | Claude apps (web, desktop, mobile) | Zip `skills/brand-designer-agent/` and upload it as a skill, with code execution on | [Using skills](https://support.claude.com/en/articles/12512180-using-skills-in-claude) |
 | Claude API | Upload the folder with the Skills API (`/v1/skills`) | [Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) |
 | ChatGPT (Business, Enterprise, Healthcare and Edu) | Skills, then Add, then Upload from your computer | [Skills in ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) |
@@ -144,15 +205,20 @@ mkdir -p ~/.agents/skills && cp -R brand-designer-agent/skills/brand-designer-ag
 
 Helper scripts run only where the agent can run code. The Gemini app and the Claude API give them no internet access.
 
+</details>
+
+<details>
+<summary><b>FAQ</b></summary>
+
 ## FAQ
 
 ### What is Brand Designer Agent?
 
-Brand Designer Agent is a free, open-source AI agent skill published as part of Xtarvrse Skills. It turns a design brief into on-brand covers, banners, post images, link previews, kit exports and figures at exact platform sizes, checked by eye.
+Brand Designer Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It turns a design brief into on-brand covers, banners, post images, link previews, kit exports and figures at exact platform sizes, checked by eye.
 
 ### Is Brand Designer Agent a Claude skill?
 
-Yes. Brand Designer Agent is a Claude skill in the open Agent Skills format: Claude Code, the Claude apps and the Claude API all load `SKILL.md` folders. It also installs as a Claude Code plugin from the Xtarvrse marketplace.
+Yes. Brand Designer Agent is a Claude skill in the open Agent Skills format: Claude Code, the Claude apps and the Claude API all load `SKILL.md` folders. It also installs as a Claude Code plugin from the crew marketplace.
 
 ### Does Brand Designer Agent work with ChatGPT and Gemini?
 
@@ -174,13 +240,18 @@ Run `npx skills add bhaweshtibrewal/brand-designer-agent`. The other routes are 
 
 Yes. It is licensed under Apache-2.0, so it can be used, changed and shared, in commercial work too.
 
+</details>
+
+<details>
+<summary><b>Every install route</b></summary>
+
 ## Install
 
-### 1. From the Xtarvrse marketplace (all skills)
+### 1. From the crew marketplace (all agents)
 
 ```text
-/plugin marketplace add bhaweshtibrewal/xtarvrse-skills
-/plugin install brand-designer-agent@xtarvrse-skills
+/plugin marketplace add bhaweshtibrewal/ai-agents
+/plugin install brand-designer-agent@bhaweshtibrewal
 ```
 
 ### 2. From this repo alone
@@ -212,6 +283,11 @@ tool is under [Use it with](#use-it-with). An agent that does not load skills ca
 
 Installer commands change between versions. If one fails, check it against your tool's docs.
 
+</details>
+
+<details>
+<summary><b>Repo layout and checks</b></summary>
+
 ## Repo layout
 
 ```text
@@ -223,7 +299,7 @@ tools/check_repo.py               lint: leaks, ids, contact details, house style
 .claude-plugin/marketplace.json   single-plugin marketplace
 .github/workflows/check.yml       CI: lint, skill format check, gitleaks
 CHANGELOG.md                      release notes
-assets/                           banner and social preview images
+assets/                           header, demo and social preview images
 llms.txt                          a short map of this repo for coding agents
 CITATION.cff                      how to cite this repo
 .github/repo-meta.json            GitHub description and topics
@@ -240,6 +316,8 @@ pip install skills-ref && agentskills validate skills/brand-designer-agent   # t
 
 In CI the word list comes from the `CHECK_BANNED_WORDS` repo secret (the words themselves, one per line) and the
 allow list from the `CHECK_ALLOW_PATTERNS` repo secret (one pattern per line).
+
+</details>
 
 ## About the maker
 
@@ -259,4 +337,4 @@ Apache License 2.0. See `LICENSE` and `NOTICE`. To cite this repo, use `CITATION
 
 Brand Designer Agent, Copyright 2026 Bhawesh Tibrewal.
 
-> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)
+> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/ai-agents) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)

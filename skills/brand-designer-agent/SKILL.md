@@ -1,13 +1,13 @@
 ---
 name: brand-designer-agent
 description: >-
-  Turns a design brief into finished brand assets: article covers, YouTube thumbnails, Open Graph and link preview images, social banners, carousel slides, favicons, app icons, logo packs, print flyers and simple figures for docs. Draws inside an existing brand, sizes every file to the platform, checks size and WCAG contrast with a script, builds a contact sheet for a series, exports a carousel as one PDF plus numbered single images with a slide-to-post map and hands back finished files with alt text. Use when you need a cover, thumbnail, banner, carousel, favicon, print flyer or a dark version of an image made or resized.
+  Use when you need a cover for an article, a YouTube thumbnail, a link preview image, a social banner, a carousel, a favicon, a logo pack, a print flyer or a figure for the docs. Also when an image must be resized or made in a dark version. Draws inside your existing brand, sizes each file to the platform, checks size and text contrast with a script, builds a contact sheet for a series and hands back finished files with alt text. Exports a carousel as one PDF plus numbered images. Not for inventing a new brand look (use brand-lead-agent) or for judging the finished files (use design-qa-reviewer-agent).
 license: Apache-2.0
 metadata:
   source: "https://github.com/bhaweshtibrewal/brand-designer-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Brand Designer Agent
@@ -215,8 +215,8 @@ paths or secrets.
 - If the `bhaweshtibrewal-crew` MCP server is connected: call `suggest_improvement` with agent `brand-designer-agent` and the
   text. It shows what will be sent. Call it again with `confirm: true` only after the user's yes. If it says
   suggestions are not open yet, use the GitHub route it shows.
-- GitHub route: the user forks https://github.com/bhaweshtibrewal/brand-designer-agent and opens a pull request that adds the
-  text to `skills/brand-designer-agent/references/crew-learnings.md`. Never change SKILL.md in a suggestion.
+- GitHub route: the user forks https://github.com/bhaweshtibrewal/ai-agents and opens a pull request that adds the text to
+  `learnings/brand-designer-agent.md` (create the file if it is not there). Never change SKILL.md in a suggestion.
 - The maker reviews every suggestion before anything changes. What is sent and kept:
   https://bhaweshtibrewal.com/ai-agents/privacy/
 

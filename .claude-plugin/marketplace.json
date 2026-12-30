@@ -1,6 +1,6 @@
 {
   "name": "brand-designer-agent",
-  "description": "Turns a design brief into finished brand assets: article covers, YouTube thumbnails, Open Graph and link preview images, social banners, carousel slides, favicons, app icons, logo packs, print flyers and simple figures for docs. Draws inside an existing brand, sizes every file to the platform, checks size and WCAG contrast with a script, builds a contact sheet for a series, exports a carousel as one PDF plus numbered single images with a slide-to-post map and hands back finished files with alt text. Use when you need a cover, thumbnail, banner, carousel, favicon, print flyer or a dark version of an image made or resized.",
+  "description": "Use when you need a cover for an article, a YouTube thumbnail, a link preview image, a social banner, a carousel, a favicon, a logo pack, a print flyer or a figure for the docs. Also when an image must be resized or made in a dark version. Draws inside your existing brand, sizes each file to the platform, checks size and text contrast with a script, builds a contact sheet for a series and hands back finished files with alt text. Exports a carousel as one PDF plus numbered images. Not for inventing a new brand look (use brand-lead-agent) or for judging the finished files (use design-qa-reviewer-agent).",
   "owner": {
     "name": "Bhawesh Tibrewal"
   },
@@ -8,7 +8,7 @@
     {
       "name": "brand-designer-agent",
       "source": "./",
-      "description": "Turns a design brief into finished brand assets: article covers, YouTube thumbnails, Open Graph and link preview images, social banners, carousel slides, favicons, app icons, logo packs, print flyers and simple figures for docs. Draws inside an existing brand, sizes every file to the platform, checks size and WCAG contrast with a script, builds a contact sheet for a series, exports a carousel as one PDF plus numbered single images with a slide-to-post map and hands back finished files with alt text. Use when you need a cover, thumbnail, banner, carousel, favicon, print flyer or a dark version of an image made or resized."
+      "description": "Use when you need a cover for an article, a YouTube thumbnail, a link preview image, a social banner, a carousel, a favicon, a logo pack, a print flyer or a figure for the docs. Also when an image must be resized or made in a dark version. Draws inside your existing brand, sizes each file to the platform, checks size and text contrast with a script, builds a contact sheet for a series and hands back finished files with alt text. Exports a carousel as one PDF plus numbered images. Not for inventing a new brand look (use brand-lead-agent) or for judging the finished files (use design-qa-reviewer-agent)."
     }
   ]
 }
