@@ -2,6 +2,12 @@
 
 All notable changes to Brand Designer Agent are listed here. Versions follow semantic versioning.
 
+## v0.5.1
+
+- The page has a new title: "Brand Designer: look like a real brand everywhere you post". What it runs in stands in the first line under it.
+- New part "Make this agent better": how to report a wrong answer or change the text in the browser, without a terminal.
+- `tools/check_repo.py` is the crew's current copy.
+
 ## v0.5.0
 
 - New: `scripts/make_assets.py` makes the images. From your colours and one sentence it builds eight kinds (link preview, LinkedIn banner,
