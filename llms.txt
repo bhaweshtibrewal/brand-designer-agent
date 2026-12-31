@@ -1,6 +1,6 @@
 # Brand Designer Agent
 
-> Brand Designer Agent: AI brand design agent, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It turns a design brief into finished brand assets: article covers, YouTube thumbnails, Open Graph and link preview images, social banners, carousel slides, favicons, app icons, logo packs, print. Free under Apache-2.0.
+> Brand Designer Agent: AI brand design agent, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. Give three colours and one sentence, get brand images in every size you post. Draws inside your existing brand and makes the images itself: link preview, LinkedIn, X, YouTube and Instagram sizes in three looks, words clear of profile photos and crops, contrast computed and headlines too small for a phone refused. Checks finished files and hands them back with alt text. Free under Apache-2.0.
 
 Brand Designer Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/brand-designer-agent. Apache-2.0. See NOTICE.
