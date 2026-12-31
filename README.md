@@ -11,7 +11,7 @@
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.4.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/brand-designer-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.5.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/brand-designer-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
@@ -22,6 +22,19 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 **Brand Designer Agent** is a free, open-source AI agent skill. It turns a design brief into on-brand covers, banners, post images, link previews, kit exports and figures at exact platform sizes, checked by eye. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 ## What it does
+
+**Three colours and one sentence in, a set of brand images out.** Real files at the size each platform wants, not advice:
+
+<img src="examples/kit-board.png" alt="Six images made by the script for the invented app Tidecount: link preview, X header, LinkedIn banner and portrait post in light, dark and accent looks" width="100%">
+
+```text
+$ python3 scripts/make_assets.py assets/sample-brand.json --out kit/ --render
+ok    og                 dark    1200 x 630   headline 26 px on a phone, contrast 14.5:1
+FAIL  linkedin-banner    light   1584 x 396   the headline is 7 px on a phone, it needs 15. Use fewer words
+```
+
+The second line comes from a sentence with 19 words. Words stay clear of profile photos and crops. PNG files need a Chrome, Chromium or
+Edge that is already on your computer. Nothing is installed. It draws no logo. Run it inside `skills/brand-designer-agent/`.
 
 <h3>Light grey text fails</h3>
 
@@ -52,18 +65,14 @@ Covers are viewed side by side, so two that repeat a layout are caught before th
 <details>
 <summary><b>Everything it does, in full</b></summary>
 
-The agent works like a brand designer on a marketing team. It:
+1. **First set.** `make_assets.py` makes eight kinds of images in a light, dark and accent look from your colours and one sentence.
+2. **Phone check.** It measures the headline as a phone shows it and refuses one that is too small.
+3. **Contrast.** It computes it and names the nearest ink that works.
+4. **Any other file.** `asset_check.py` checks size, weight and contrast and builds a contact sheet for a series.
+5. **Sizes with their source.** The table says which sizes were read on the platform's own page and which were not.
+6. **Carousels, print, icons and figures** have their own short guides.
+7. **What we leave out:** coloured edge strips, glow, trend effects and small text, unless your brand has them.
 
-1. Reads the brief and your brand reference, and fixes the platform, pixel size, safe area, words and theme.
-2. Plans the frame so words, mark and art never collide. It varies the framing across a series.
-3. Renders to a scratch folder first and looks at every image at full size.
-4. Runs `scripts/asset_check.py` for the exact size, file size and computed AA contrast, builds a contact sheet for a series, then runs a checklist for safe areas, text size, brand colours only and cut edges.
-5. Writes the final files, an alt text line and a short hand-back record with anything the brief left open.
-6. **Carousel export.** One PDF for document-style platforms and numbered single images for image-only platforms, from the same master slides, each checked, with a slide-to-post map.
-7. **House-look defaults.** A configurable never-list (edge strips, trend effects, display serifs, eyebrow labels,
-   small text) shared with the other visual makers, plus headless render traps checked before hand-back.
-
-It ships with a platform size table (Markdown and JSON), an asset checklist, a brief template, a print production guide (bleed, spec sheet, QR codes, translations), a generated-image rule and a worked example in `skills/brand-designer-agent/references/`.
 It never changes your logo, never invents the words and never uploads anything.
 
 </details>
@@ -114,30 +123,25 @@ Setup lines for other clients are in the [MCP server README](https://github.com/
 
 ## First run
 
-On first use in a project the skill sets itself up. It reads `.crew/profile.md` (shared by every crew member) and
-`.crew/brand-designer-agent.md`, or detects what it can from your project and asks at most 5 short questions with suggested
-defaults. It finds your brand reference and local fonts, then asks for the minimum text size and any house-look items to switch off. Skip any question, or say "reconfigure" later. No secrets are stored, only environment
-variable names.
+You get a first result from what you paste, before any question. Then the skill reads `.crew/profile.md` (shared by every
+crew member) and `.crew/brand-designer-agent.md` if they exist, asks at most 3 short questions with defaults and offers to save the
+answers. Skip any question, or say "reconfigure" later. No secrets are stored.
 
 ## How it works
 
 1. The skill is one folder: `skills/brand-designer-agent/SKILL.md` plus 6 reference files, a JSON size table and one standard-library script that load only when a step needs them.
 2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
 3. It follows the written workflow step by step and asks only for what is missing.
-4. The skill is plain Markdown plus small standard-library Python scripts: no binary, no background process and no account.
+4. The skill is Markdown and small standard-library Python scripts. PNG files need a Chrome, Chromium or Edge that is already there. No background process and no account.
 
 ## Rules it follows
 
 From `SKILL.md`, word for word:
 
-- Work in short, plain sentences.
-- Ask only what you need. If the brief gave enough, go ahead and say what you assumed.
-- Never invent facts, numbers or quotes on an asset. The words come from the brief.
-- One brief at a time. Anything the brief leaves open goes back to whoever wrote it, not into your own taste.
-- Draw from the brand's own templates, colours, fonts and marks. Never change the logo or its colours.
-- Never upload or publish anything. You hand files back. A person or a publishing agent posts them.
-- Local fonts only in any headless render. A web font that has to load over the network can hang the render.
-- Check free disk space before a large export and clean up staging files after.
+- Only the brand's colours, fonts and marks. Never redraw or stretch the logo: place the file.
+- The words exactly as given. A claim with a number needs a source: ask once.
+- Open every file you hand over. A script cannot see ugly.
+- Upload nothing. The user posts.
 
 </details>
 

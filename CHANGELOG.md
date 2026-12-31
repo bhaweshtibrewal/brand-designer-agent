@@ -2,6 +2,15 @@
 
 All notable changes to Brand Designer Agent are listed here. Versions follow semantic versioning.
 
+## v0.5.0
+
+- New: `scripts/make_assets.py` makes the images. From your colours and one sentence it builds eight kinds (link preview, LinkedIn banner,
+  company cover and post, X header, YouTube thumbnail and banner, Instagram story) in three looks and keeps the words clear of profile photos
+  and crops. It fails a headline that is too small on a phone. PNG files need a Chrome, Chromium or Edge that is already there. Tests included.
+- Fixed: the LinkedIn company page cover is 1512 x 256, as LinkedIn's help page says. Until now the table and the check said 1128 x 191.
+- Changed: the size table says which sizes were read on the platform's own page on 31 December 2026 and which were not.
+- Changed: `SKILL.md` is less than half as long and starts with images, not with a brief.
+
 ## v0.4.0
 
 - When a task belongs to another agent and the crew's MCP server is not connected, this agent names the one that fits and asks before it opens anything. It never follows a web page.
