@@ -9,16 +9,16 @@ colours come from his CSS: #F7F4EC, #14213D and #E4572E.
 $ python3 scripts/make_assets.py assets/sample-brand.json --out kit/ --render --only og,linkedin-banner
 ok    og                      light   1200 x 630   headline 26 px on a phone, contrast 14.5:1
 ok    og                      dark    1200 x 630   headline 26 px on a phone, contrast 14.5:1
-ok    og                      accent  1200 x 630   headline 26 px on a phone, contrast 5.1:1
+ok    og                      accent  1200 x 630   headline 26 px on a phone, contrast 5.7:1
 ok    og                      figure  1200 x 630   headline 22 px on a phone, contrast 14.5:1
 ok    linkedin-banner         light   1584 x 396   headline 15 px on a phone, contrast 14.5:1
 ok    linkedin-banner         dark    1584 x 396   headline 15 px on a phone, contrast 14.5:1
-ok    linkedin-banner         accent  1584 x 396   headline 15 px on a phone, contrast 5.1:1
+ok    linkedin-banner         accent  1584 x 396   headline 15 px on a phone, contrast 5.7:1
 7 images, 0 failed. Look at kit/index.html before you use one.
 ```
 
 Before that he had tried a longer sentence: "Our comprehensive platform for coordinating every single tide, berth and crew across all of the
-harbours in your region". The banner answered: `FAIL ... the headline is 7 px on a phone, it needs 15. Use fewer words`.
+harbours in your region". The banner answered: `FAIL ... the headline is 8 px on a phone, it needs 15. Use fewer words`.
 
 He gets the dark link preview and the light banner, two files with their sizes and this alt text: "The words Know the tide before you
 leave beside a pattern of circles and quarter circles in orange, navy and cream." Open: the "4 min" version needs a source for the

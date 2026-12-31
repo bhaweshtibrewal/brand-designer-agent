@@ -19,22 +19,11 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 </div>
 
-**Brand Designer Agent** is a free, open-source AI agent skill. It turns a design brief into on-brand covers, banners, post images, link previews, kit exports and figures at exact platform sizes, checked by eye. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
-
-## What it does
-
-**Three colours and one sentence in, a set of brand images out.** Real files at the size each platform wants, not advice:
+**Brand Designer Agent** is a free, open-source AI agent skill. It makes link previews, covers, banners, thumbnails and post images from your colours and one sentence, at the size each platform wants. It also checks the images you already have. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 <img src="examples/kit-board.png" alt="Six images made by the script for the invented app Tidecount: link preview, X header, LinkedIn banner and portrait post in light, dark and accent looks" width="100%">
 
-```text
-$ python3 scripts/make_assets.py assets/sample-brand.json --out kit/ --render
-ok    og                 dark    1200 x 630   headline 26 px on a phone, contrast 14.5:1
-FAIL  linkedin-banner    light   1584 x 396   the headline is 7 px on a phone, it needs 15. Use fewer words
-```
-
-The second line comes from a sentence with 19 words. Words stay clear of profile photos and crops. PNG files need a Chrome, Chromium or
-Edge that is already on your computer. Nothing is installed. It draws no logo. Run it inside `skills/brand-designer-agent/`.
+## What it does
 
 <h3>Light grey text fails</h3>
 
@@ -93,6 +82,11 @@ python3 ../skills/brand-designer-agent/scripts/asset_check.py contrast "#1B1B1F"
 ```
 
 </details>
+
+## What the script does not do
+
+`make_assets.py` draws no logo and installs nothing. PNG files need a Chrome, Chromium or Edge that is already on your computer. Without one
+you get HTML files to screenshot. Words stay clear of profile photos and crops.
 
 ## Quick install
 
