@@ -2,12 +2,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
-  <img src="assets/header-light.png" alt="Brand Designer Agent: On-brand covers, banners and post images at exact platform sizes. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <img src="assets/header-light.png" alt="Brand Designer Agent: Give three colours and one sentence, get brand images in every size you post. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Brand Designer Agent: AI brand design agent
 
-<h3>Know every banner, cover and icon fits its platform before you upload it.</h3>
+<h3>Give three colours and one sentence, get brand images in every size you post.</h3>
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
@@ -15,7 +15,7 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
-<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of asset_check.py: a square image fails the LinkedIn portrait size, then the re-rendered file passes." width="100%"></picture></p>
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="From the worked example: three colours and one sentence for an invented tide app become seven images, each with its size, headline size on a phone and contrast." width="100%"></picture></p>
 
 </div>
 
@@ -25,25 +25,33 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 ## What it does
 
+<h3>Too small to read on a phone</h3>
+
+<img align="right" src="assets/row-1.svg" alt="Too small to read on a phone: quoted from the worked example" width="470">
+
+A sentence that is too long for a banner fails before you post it.
+
+<br clear="all">
+
+<h3>The wrong size is caught</h3>
+
+<img align="right" src="assets/row-2.svg" alt="The wrong size is caught: a captured run" width="470">
+
+An image you already have is measured against what the platform wants.
+
+<br clear="all">
+
 <h3>Light grey text fails</h3>
 
-<img align="right" src="assets/row-1.svg" alt="Light grey text fails: a captured run" width="470">
+<img align="right" src="assets/row-3.svg" alt="Light grey text fails: a captured run" width="470">
 
 It computes the contrast ratio and says pass or fail against the 4.5 to 1 rule.
 
 <br clear="all">
 
-<h3>Dark ink on a light page passes</h3>
-
-<img align="right" src="assets/row-2.svg" alt="Dark ink on a light page passes: a captured run" width="470">
-
-The same check gives the ratio for your real brand colours, so the choice is not by eye.
-
-<br clear="all">
-
 <h3>A series gets a contact sheet</h3>
 
-<img align="right" src="assets/row-3.svg" alt="A series gets a contact sheet: quoted from the worked example" width="470">
+<img align="right" src="assets/row-4.svg" alt="A series gets a contact sheet: quoted from the worked example" width="470">
 
 Covers are viewed side by side, so two that repeat a layout are caught before they ship.
 
@@ -76,17 +84,10 @@ wrapped. To repeat them:
 git clone https://github.com/bhaweshtibrewal/brand-designer-agent
 cd brand-designer-agent/examples
 python3 ../skills/brand-designer-agent/scripts/asset_check.py check li-square.png --platform linkedin-post-portrait
-python3 ../skills/brand-designer-agent/scripts/asset_check.py check li-portrait.png --platform linkedin-post-portrait
 python3 ../skills/brand-designer-agent/scripts/asset_check.py contrast "#9AA0A6" "#FFFFFF"
-python3 ../skills/brand-designer-agent/scripts/asset_check.py contrast "#1B1B1F" "#FAFAF7"
 ```
 
 </details>
-
-## What the script does not do
-
-`make_assets.py` draws no logo and installs nothing. PNG files need a Chrome, Chromium or Edge that is already on your computer. Without one
-you get HTML files to screenshot. Words stay clear of profile photos and crops.
 
 ## Quick install
 
@@ -168,6 +169,16 @@ Prepare our A5 event flyer for print: 3 mm bleed, a spec sheet and a QR code tha
 
 Export this carousel as a PDF and as numbered single images for the image-only platforms, with a slide map for the thread.
 ```
+
+</details>
+
+<details>
+<summary><b>What it does not do</b></summary>
+
+## What the script does not do
+
+`make_assets.py` draws no logo and installs nothing. PNG files need a Chrome, Chromium or Edge that is already on your computer. Without one
+you get HTML files to screenshot. Words stay clear of profile photos and crops.
 
 </details>
 
