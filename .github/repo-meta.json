@@ -1,5 +1,5 @@
 {
-  "description": "Brand Designer Agent: AI brand design agent, a free, open-source AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It turns a design brief into finished brand assets: article covers, YouTube thumbnails, Open Graph and link preview images, social banners, carousel slides, favicons, app icons, logo packs. Apache-2.0.",
+  "description": "Brand Designer Agent: AI brand design agent, a free, open-source AI agent skill for any AI assistant or agent. It turns a design brief into finished brand assets: article covers, YouTube thumbnails, Open Graph and link preview images, social banners, carousel slides, favicons, app icons, logo packs. Apache-2.0.",
   "homepage": "https://bhaweshtibrewal.com/ai-agents/brand-designer-agent/",
   "topics": [
     "brand-design",
@@ -12,16 +12,13 @@
     "design-brief",
     "marketing-design",
     "agent-skills",
-    "claude-skills",
-    "claude-code-skill",
     "open-source",
-    "codex-skills",
-    "chatgpt-skills",
-    "gemini-skills",
-    "cursor-skills",
-    "copilot-skills",
     "ai-agent-skills",
-    "xtarvrse"
+    "xtarvrse",
+    "ai-assistant",
+    "agent-skill",
+    "skill-md",
+    "ai-coding-agent"
   ],
   "social_preview": "assets/social-preview.png"
 }

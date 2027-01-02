@@ -1,6 +1,6 @@
 # Brand Designer Agent
 
-> Brand Designer Agent: AI brand design agent, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. Give three colours and one sentence, get brand images in every size you post. Draws inside your existing brand and makes the images itself: link preview, LinkedIn, X, YouTube and Instagram sizes in three looks, words clear of profile photos and crops, contrast computed and headlines too small for a phone refused. Checks finished files and hands them back with alt text. Free under Apache-2.0.
+> Brand Designer Agent: AI brand design agent, an AI agent skill for any AI assistant or agent. Give three colours and one sentence, get brand images in every size you post. Draws inside your existing brand and makes the images itself: link preview, LinkedIn, X, YouTube and Instagram sizes in three looks, words clear of profile photos and crops, contrast computed and headlines too small for a phone refused. Checks finished files and hands them back with alt text. Free under Apache-2.0.
 
 Brand Designer Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/brand-designer-agent. Apache-2.0. See NOTICE.
@@ -9,9 +9,9 @@ Licence: Apache-2.0. Version: 0.5.2. The skill file is the source of truth for t
 
 ## Use it with
 
-- Claude Code, the Claude apps and the Claude API: load `skills/brand-designer-agent/SKILL.md` (Agent Skills format)
-- ChatGPT (Business, Enterprise, Healthcare and Edu) and the Gemini app: upload the skill folder as a skill
-- Codex, Antigravity, Gemini CLI, Cursor (now Grok Build), GitHub Copilot, Devin Desktop, OpenCode and goose: copy the folder into `.agents/skills/`
+- Any AI assistant or agent that loads the Agent Skills format: load `skills/brand-designer-agent/SKILL.md`
+- A chat assistant that takes skill uploads: upload the skill folder as a skill
+- A coding agent or a local agent: copy the folder into `.agents/skills/`
 - Any other agent: follow `AGENTS.md`
 
 ## Docs
@@ -33,7 +33,7 @@ Licence: Apache-2.0. Version: 0.5.2. The skill file is the source of truth for t
 ## Install
 
 - Skills installer: `npx skills add bhaweshtibrewal/brand-designer-agent`
-- Claude Code: `/plugin marketplace add bhaweshtibrewal/brand-designer-agent` then `/plugin install brand-designer-agent@brand-designer-agent`
+- A plugin marketplace: `/plugin marketplace add bhaweshtibrewal/brand-designer-agent` then `/plugin install brand-designer-agent@brand-designer-agent`
 
 ## Optional
 
