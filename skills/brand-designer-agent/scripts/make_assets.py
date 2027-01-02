@@ -6,7 +6,7 @@
   make_assets.py brand.json --out kit/ --only og,youtube-thumbnail --render
 
 brand.json: {"name": "Tidecount", "headline": "Know the tide before you leave", "sub": "...", "figure": "4 min",
-             "background": "#F7F4EC", "ink": "#14213D", "accent": "#E4572E", "font": "Georgia", "logo": "logo.svg"}
+             "background": "#F7F4EC", "ink": "#14213D", "accent": "#E4572E", "font": "Helvetica", "logo": "logo.svg"}
 Only name, headline, background, ink and accent are needed. "figure" makes one more layout with the number big.
 
 Each image keeps its words inside the part the platform shows, picks a text colour that can be read and makes the headline as large
@@ -44,7 +44,7 @@ FRAMES = {
     "youtube-thumbnail": ((64, 56, 64, 56), 340, "right"),
     "youtube-banner": ((520, 520, 520, 520), 610, "right"),
 }
-MIN_HEADLINE, MIN_SMALL = 15, 9.5  # px on a phone: a rule of thumb
+MIN_HEADLINE = 15  # px on a phone: a rule of thumb
 BROWSERS = ["google-chrome", "google-chrome-stable", "chromium", "chromium-browser", "microsoft-edge", "msedge", "chrome",
             "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/Applications/Chromium.app/Contents/MacOS/Chromium",
             "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
@@ -95,7 +95,7 @@ def load_brand(path):
         brand[key] = value.upper()
     for key in ("sub", "figure", "font", "logo"):
         brand[key] = str(brand.get(key) or "").strip()
-    if re.search(r"[<>{};\"\\]", brand["font"]):
+    if re.search(r"[<>{};'\"\\]", brand["font"]):
         die(f"{path}: 'font' is one font name")
     if brand["logo"]:
         file = Path(path).parent / brand["logo"]
@@ -219,11 +219,11 @@ def chrome(exe, *flags):
 
 
 def board(brand, made, out):
-    cells = "".join(f'<figure><div class="f" style="--w:{m["w"]};--h:{m["h"]}"><iframe src="{m["file"]}" width="{m["w"]}" height="{m["h"]}" title="{m["key"]} {m["look"]}" loading="lazy"></iframe></div>'
+    cells = "".join(f'<figure><div class="f" style="--w:{m["w"]};--h:{m["h"]};--shown:{m["shown"]}"><iframe src="{m["file"]}" width="{m["w"]}" height="{m["h"]}" title="{m["key"]} {m["look"]}" loading="lazy"></iframe></div>'
                     f'<figcaption>{m["key"]}, {m["look"]}: {m["w"]} x {m["h"]}</figcaption></figure>' for m in made)
     (out / "index.html").write_text(f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>{html.escape(brand['name'])}: image kit</title><style>
 body{{margin:0;padding:32px 20px;background:#ECECEA;color:#1A1A1A;font:15px/1.5 ui-sans-serif,-apple-system,'Segoe UI',Arial,sans-serif}}h1{{font-size:24px;margin:0 0 4px}}p{{margin:0 0 24px;color:#4A4A4A}}
-main{{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}}figure{{margin:0}}.f{{--s:calc(360 / var(--w));width:360px;height:calc(var(--h) * var(--s) * 1px);overflow:hidden;background:#fff}}
+main{{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}}figure{{margin:0}}.f{{--s:calc(var(--shown) / var(--w));width:calc(var(--shown) * 1px);height:calc(var(--h) * var(--s) * 1px);overflow:hidden;background:#fff}}
 iframe{{border:0;transform:scale(var(--s));transform-origin:0 0}}figcaption{{margin-top:8px;font-size:13px;color:#4A4A4A}}</style></head><body><h1>{html.escape(brand['name'])}</h1>
 <p>Every image at the width a phone shows. If you cannot read it here, your reader cannot read it there.</p><main>{cells}</main></body></html>""", encoding="utf-8")
 

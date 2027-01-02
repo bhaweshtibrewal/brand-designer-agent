@@ -2,6 +2,19 @@
 
 All notable changes to Brand Designer Agent are listed here. Versions follow semantic versioning.
 
+## v0.5.2
+
+Script fixes only. Each has a test that failed before and passes now.
+
+- Fixed: `asset_check.py` read only the first 64 KB of a file, so a JPEG with a large EXIF or XMP block before its frame header failed. It
+  reads the whole file now, and a cut-off file is a clean error instead of a crash.
+- Fixed: `asset_check.py check` failed valid banners against a flat 500 KB. Without `--max-kb` the limit is now the platform's where it
+  was read (LinkedIn banner 8 MB, company cover 3 MB, YouTube banner 6 MB) and 500 KB elsewhere. `--max-kb` still wins.
+- Fixed: a font name with a quote in it broke the CSS of `make_assets.py`. It is refused now.
+- Fixed: the board of `make_assets.py` showed every image 360 px wide. It now shows each at the width a phone shows it (the YouTube
+  banner at 610).
+- Tests: a test for the too-small headline FAIL with a stand-in browser.
+
 ## v0.5.1
 
 - The page has a new title: "Brand Designer: look like a real brand everywhere you post". What it runs in stands in the first line under it.

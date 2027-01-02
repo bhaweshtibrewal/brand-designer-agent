@@ -3,7 +3,7 @@
 
   asset_check.py size FILE [--platform KEY]      read PNG or JPEG size from the header, compare with a platform size
   asset_check.py contrast HEX1 HEX2 [--large]    WCAG contrast ratio, AA pass or fail
-  asset_check.py check FILE --platform KEY [--max-kb N]   size plus file size limit
+  asset_check.py check FILE --platform KEY [--max-kb N]   size plus file size limit (default: the platform's, else 500 KB)
   asset_check.py sheet OUT.html FILE [FILE ...]   contact sheet page for a series
   asset_check.py platforms                        list platform keys
 
@@ -23,8 +23,20 @@ def load_sizes(path=SIZES_FILE):
     return {k: tuple(v) for k, v in json.loads(pathlib.Path(path).read_text())["sizes"].items()}
 
 
+def load_limits(path=SIZES_FILE):
+    """File size limits in KB, only for the rows whose limit was read on the platform's own page."""
+    return json.loads(pathlib.Path(path).read_text()).get("limits_kb", {})
+
+
 def image_size(data: bytes):
     """Return (width, height) for PNG or JPEG bytes, or raise ValueError."""
+    try:
+        return _image_size(data)
+    except struct.error:
+        raise ValueError("the file is cut off") from None
+
+
+def _image_size(data):
     if data[:8] == b"\x89PNG\r\n\x1a\n" and data[12:16] == b"IHDR":
         return struct.unpack(">II", data[16:24])
     if data[:2] == b"\xff\xd8":
@@ -132,7 +144,7 @@ def main(argv=None):
     s = sub.add_parser("size"); s.add_argument("file"); s.add_argument("--platform")
     c = sub.add_parser("contrast"); c.add_argument("a"); c.add_argument("b"); c.add_argument("--large", action="store_true")
     k = sub.add_parser("check"); k.add_argument("file"); k.add_argument("--platform", required=True)
-    k.add_argument("--max-kb", type=float, default=500)
+    k.add_argument("--max-kb", type=float, default=None, help="default: the platform's read limit, else 500")
     sh = sub.add_parser("sheet"); sh.add_argument("out"); sh.add_argument("files", nargs="+")
     sub.add_parser("platforms")
     a = ap.parse_args(argv)
@@ -152,7 +164,7 @@ def main(argv=None):
             print(f"contact sheet: {a.out} ({len(a.files)} images)")
             return 0
         path = pathlib.Path(a.file)
-        w, h = image_size(path.read_bytes()[:65536] if path.stat().st_size > 65536 else path.read_bytes())
+        w, h = image_size(path.read_bytes())
         ok = True
         msg = [f"{path.name}: {w}x{h}"]
         if a.platform:
@@ -166,6 +178,8 @@ def main(argv=None):
             msg.append(f"{a.platform} wants {want[0]}x{want[1]} -> {'PASS' if same else 'FAIL'}")
         if a.cmd == "check":
             kb = path.stat().st_size / 1024
+            if a.max_kb is None:
+                a.max_kb = float(load_limits().get(a.platform, 500))
             under = kb <= a.max_kb
             ok &= under
             msg.append(f"{kb:.0f} KB, limit {a.max_kb:.0f} KB -> {'PASS' if under else 'FAIL'}")

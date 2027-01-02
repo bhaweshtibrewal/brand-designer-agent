@@ -89,3 +89,25 @@ def test_nothing_is_loaded_from_outside():
     out = run(GOOD)[2]
     for p in out.glob("*.html"):
         assert "http" not in p.read_text(encoding="utf-8").replace("http-equiv", ""), p.name
+
+
+def test_font_name_with_a_quote_stops():
+    # The font name sits inside single quotes in the CSS: a quote in it would break the rule.
+    assert run({**GOOD, "font": "Bob's Sans"})[0] == 2
+
+
+def test_board_shows_each_image_at_its_phone_width():
+    out = run(GOOD, "--only", "og,youtube-banner")[2]
+    page = (out / "index.html").read_text(encoding="utf-8")
+    assert "--shown:610" in page and "--shown:340" in page
+
+
+def test_headline_too_small_on_a_phone_fails():
+    # No real browser: a fake one reports a 20 px headline on a 1200 px image, about 6 px on a phone.
+    old = ma.browser, ma.chrome
+    ma.browser, ma.chrome = (lambda: "fake"), (lambda *a: '<html data-head="20.0" data-fits="yes">')
+    try:
+        code, text, _ = run(GOOD, "--only", "og")
+    finally:
+        ma.browser, ma.chrome = old
+    assert code == 1 and "needs 15" in text

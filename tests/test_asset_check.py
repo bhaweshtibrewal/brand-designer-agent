@@ -79,3 +79,31 @@ def test_contact_sheet_lists_every_file():
         assert ac.main(["sheet", str(out)] + files) == 0
         page = out.read_text()
         assert all(f"cover-{n}.png" in page for n in range(3))
+
+
+def test_jpeg_frame_header_after_64_kb_is_found():
+    # Two large APP1 segments (like EXIF and XMP) push the frame header past the first 64 KB.
+    app1 = b"\xff\xe1" + struct.pack(">H", 60002) + b"\x00" * 60000
+    sof = b"\xff\xc0" + struct.pack(">H", 17) + b"\x08" + struct.pack(">HH", 1260, 2400) + b"\x03" + b"\x00" * 9
+    with tempfile.TemporaryDirectory() as d:
+        f = pathlib.Path(d) / "cover.jpg"
+        f.write_bytes(b"\xff\xd8" + app1 + app1 + sof + b"\xff\xd9")
+        assert ac.main(["size", str(f), "--platform", "article-cover"]) == 0
+
+
+def test_cut_off_jpeg_is_bad_input_not_a_crash():
+    with tempfile.TemporaryDirectory() as d:
+        f = pathlib.Path(d) / "cut.jpg"
+        f.write_bytes(b"\xff\xd8\xff\xc0\x00\x11\x08")
+        assert ac.main(["size", str(f)]) == 2
+
+
+def test_file_limit_defaults_to_the_platform_row():
+    # A 600 KB YouTube banner is fine (the platform allows 6 MB); an unread row keeps the 500 KB web default.
+    with tempfile.TemporaryDirectory() as d:
+        f = pathlib.Path(d) / "yt.png"
+        f.write_bytes(png(2560, 1440) + b"\x00" * 600 * 1024)
+        assert ac.main(["check", str(f), "--platform", "youtube-banner"]) == 0
+        g = pathlib.Path(d) / "og.png"
+        g.write_bytes(png(1200, 630) + b"\x00" * 600 * 1024)
+        assert ac.main(["check", str(g), "--platform", "og"]) == 1

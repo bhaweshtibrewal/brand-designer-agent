@@ -1,5 +1,5 @@
 {
-  "_note": "Copy of platform-sizes.md. It says which sizes were read at the source on 31 December 2026. Edit both together.",
+  "_note": "Copy of platform-sizes.md. It says which sizes were read at the source on 31 December 2026. Edit both together. limits_kb: only the file size limits read on the platform's page, in KB.",
   "sizes": {
     "og": [
       1200,
@@ -85,5 +85,10 @@
       512,
       512
     ]
+  },
+  "limits_kb": {
+    "linkedin-banner": 8192,
+    "linkedin-company-cover": 3072,
+    "youtube-banner": 6144
   }
 }
